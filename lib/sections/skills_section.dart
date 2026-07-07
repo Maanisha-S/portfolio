@@ -109,10 +109,12 @@ class _SkillCardWidgetState extends State<SkillCardWidget> with SingleTickerProv
   Widget build(BuildContext context) {
     return MouseRegion(
       onEnter: (_) {
+        if (!mounted) return;
         setState(() => _isHovered = true);
         _animController.forward();
       },
       onExit: (_) {
+        if (!mounted) return;
         setState(() => _isHovered = false);
         _animController.reverse();
       },

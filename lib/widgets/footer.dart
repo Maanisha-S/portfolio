@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter/services.dart';
 import '../core/constants.dart';
 
 class Footer extends StatelessWidget {
@@ -22,11 +23,11 @@ class Footer extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildSocialCircle(FontAwesomeIcons.github, AppStrings.githubUrl),
+              _buildSocialCircle(context, FontAwesomeIcons.github, AppStrings.githubUrl),
               const SizedBox(width: 20),
-              _buildSocialCircle(Icons.email, "mailto:${AppStrings.email}"),
+              _buildSocialCircle(context, Icons.email, "mailto:${AppStrings.email}"),
               const SizedBox(width: 20),
-              _buildSocialCircle(FontAwesomeIcons.linkedinIn, AppStrings.linkedIn),
+              _buildSocialCircle(context, FontAwesomeIcons.linkedinIn, AppStrings.linkedIn),
             ],
           ),
           const SizedBox(height: 40),
@@ -44,28 +45,50 @@ class Footer extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialCircle(IconData icon, String url) {
+  Widget _buildSocialCircle(BuildContext context, IconData icon, String url) {
+    bool isEmail = url.startsWith('mailto:');
+    
     return MouseRegion(
       cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: () async {
-          final uri = Uri.parse(url);
-          if (await canLaunchUrl(uri)) {
-            await launchUrl(
-              uri,
-              mode: url.startsWith('mailto:') || url.startsWith('tel:')
-                  ? LaunchMode.externalApplication 
-                  : LaunchMode.platformDefault,
-            );
-          }
-        },
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: AppColors.accentPurple.withOpacity(0.3)),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () async {
+            final uri = Uri.parse(url);
+            try {
+              final launched = await launchUrl(
+                uri,
+                mode: isEmail ? LaunchMode.externalApplication : LaunchMode.platformDefault,
+              );
+              
+              if (!launched && isEmail) {
+                await Clipboard.setData(const ClipboardData(text: AppStrings.email));
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Email copied to clipboard!")),
+                  );
+                }
+              }
+            } catch (e) {
+              if (isEmail) {
+                await Clipboard.setData(const ClipboardData(text: AppStrings.email));
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Email copied to clipboard!")),
+                  );
+                }
+              }
+            }
+          },
+          borderRadius: BorderRadius.circular(30),
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.accentPurple.withOpacity(0.3)),
+            ),
+            child: Icon(icon, color: AppColors.accentPurple, size: 20),
           ),
-          child: Icon(icon, color: AppColors.accentPurple, size: 20),
         ),
       ),
     );

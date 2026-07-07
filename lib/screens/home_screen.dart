@@ -114,11 +114,24 @@ class _HomeScreenState extends State<HomeScreen> {
           Positioned(
             bottom: 30,
             right: 30,
-            child: FloatingActionButton(
-              mini: true,
-              onPressed: () => _scrollToSection(0),
-              backgroundColor: AppColors.accentPurple,
-              child: const Icon(Icons.arrow_upward, color: Colors.white),
+            child: Column(
+              children: [
+                FloatingActionButton(
+                  heroTag: "msg_btn",
+                  mini: true,
+                  onPressed: () => _scrollToSection(7), // Scroll to Contact
+                  backgroundColor: AppColors.accentPink,
+                  child: const Icon(Icons.message, color: Colors.white),
+                ),
+                const SizedBox(height: 15),
+                FloatingActionButton(
+                  heroTag: "scroll_btn",
+                  mini: true,
+                  onPressed: () => _scrollToSection(0), // Scroll to Top
+                  backgroundColor: AppColors.accentPurple,
+                  child: const Icon(Icons.arrow_upward, color: Colors.white),
+                ),
+              ],
             ),
           ),
         ],

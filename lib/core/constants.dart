@@ -35,7 +35,17 @@ class AppStrings {
     "REST API integration",
     "Firebase (Auth, FCM)",
     "BLoC state management",
+    "Responsive UI Design",
+    "Real-time Database",
   ];
+  
+  static const String aboutIntro = "Highly skilled Flutter Developer with over 2.5 years of experience in creating high-quality, high-performance mobile applications. I specialize in building enterprise-grade apps with real-time features and seamless API integrations.";
+  
+  static const String myJourney = "My journey in mobile development began with a curiosity for how technology can bridge gaps and solve real-world problems. Over the years, I've had the privilege of working on diverse projects, ranging from enterprise-grade grievance management systems to real-time SOS applications. Each project has refined my technical skills and reinforced my commitment to delivering seamless user experiences.";
+
+  static const String workPhilosophy = "I believe in writing clean, maintainable, and efficient code. My approach focuses on scalability and robust architecture, ensuring that the applications I build can grow alongside the business. I am passionate about staying up-to-date with the latest Flutter trends and best practices to provide cutting-edge solutions.";
+
+  static const String beyondCoding = "When I'm not coding, I'm usually exploring new design patterns, contributing to the developer community, or mentoring aspiring tech enthusiasts. I find inspiration in minimal design and strive to incorporate aesthetic excellence into every project I touch.";
   
   static const String githubUrl = "https://github.com/Maanisha-S";
   static const String email = "selva.maanisha137@gmail.com";

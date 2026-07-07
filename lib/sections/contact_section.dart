@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../core/constants.dart';
@@ -40,14 +41,13 @@ class _ContactSectionState extends State<ContactSection> {
         }
       }),
     );
+    
+    if (!mounted) return;
 
     if (response.statusCode == 200) {
-
       nameController.clear();
       emailController.clear();
       messageController.clear();
-
-
       _formKey.currentState!.reset();
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -67,8 +67,19 @@ class _ContactSectionState extends State<ContactSection> {
       path: AppStrings.phone,
     );
 
-    if (await canLaunchUrl(phoneUri)) {
-      await launchUrl(phoneUri);
+    try {
+      final launched = await launchUrl(phoneUri);
+      if (!launched && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Could not open dialer")),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Error: Dialer not found")),
+        );
+      }
     }
   }
 
@@ -146,7 +157,33 @@ class _ContactSectionState extends State<ContactSection> {
           style: TextStyle(fontSize: 16, height: 1.6, color: Colors.grey),
         ).animate().fadeIn(delay: 200.ms),
         const SizedBox(height: 40),
-        _buildInfoTile(Icons.email, "Email", AppStrings.email),
+        _buildInfoTile(Icons.email, "Email", AppStrings.email, onTap: () async {
+          final Uri emailUri = Uri(
+            scheme: 'mailto',
+            path: AppStrings.email,
+          );
+          try {
+            final launched = await launchUrl(emailUri,
+                mode: LaunchMode.externalApplication);
+            if (!launched) {
+              await Clipboard.setData(
+                  const ClipboardData(text: AppStrings.email));
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Email copied to clipboard!")),
+                );
+              }
+            }
+          } catch (e) {
+            await Clipboard.setData(
+                const ClipboardData(text: AppStrings.email));
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text("Email copied to clipboard!")),
+              );
+            }
+          }
+        }),
         const SizedBox(height: 20),
         _buildInfoTile(Icons.phone, "Phone", AppStrings.phone, onTap: openPhone),
         const SizedBox(height: 20),

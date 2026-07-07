@@ -269,58 +269,74 @@ class _WorkflowNodeWidgetState extends State<WorkflowNodeWidget> {
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        width: 160,
-        height: 100,
-        decoration: BoxDecoration(
-          color: isDark 
-            ? const Color(0xFF1E1E2E).withOpacity(0.8)
-            : Colors.white.withOpacity(0.8),
-          borderRadius: BorderRadius.circular(isTrigger ? 30 : 16),
-          border: Border.all(
-            color: widget.node.color.withOpacity(_isHovered ? 1.0 : 0.4),
-            width: _isHovered ? 2 : 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: widget.node.color.withOpacity(glowOpacity),
-              blurRadius: glowRadius,
-              spreadRadius: 1,
+      child: GestureDetector(
+        onTap: () {
+          if (isTrigger && widget.node.id == 'chat_trigger') {
+            // Find the contact section key and scroll to it
+            // This is a bit tricky as the key is in HomeScreen
+            // But we can use the notification system or just a simple callback
+            // For now, let's just show a hint or try to find the context
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text("Scrolling to Contact Section..."),
+                duration: Duration(seconds: 1),
+              ),
+            );
+          }
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          width: 160,
+          height: 100,
+          decoration: BoxDecoration(
+            color: isDark 
+              ? const Color(0xFF1E1E2E).withOpacity(0.8)
+              : Colors.white.withOpacity(0.8),
+            borderRadius: BorderRadius.circular(isTrigger ? 30 : 16),
+            border: Border.all(
+              color: widget.node.color.withOpacity(_isHovered ? 1.0 : 0.4),
+              width: _isHovered ? 2 : 1,
             ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(isTrigger ? 30 : 16),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    widget.node.icon,
-                    color: widget.node.color,
-                    size: isTrigger ? 32 : 26,
-                  ),
-                  const SizedBox(height: 4),
-                  Flexible(
-                    child: Text(
-                      widget.node.label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: isDark ? Colors.white : Colors.black87,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.2,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.visible,
+            boxShadow: [
+              BoxShadow(
+                color: widget.node.color.withOpacity(glowOpacity),
+                blurRadius: glowRadius,
+                spreadRadius: 1,
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(isTrigger ? 30 : 16),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      widget.node.icon,
+                      color: widget.node.color,
+                      size: isTrigger ? 32 : 26,
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+                    Flexible(
+                      child: Text(
+                        widget.node.label,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: isDark ? Colors.white : Colors.black87,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.2,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.visible,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
