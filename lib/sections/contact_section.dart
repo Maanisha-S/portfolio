@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/constants.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/custom_button.dart';
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
@@ -164,7 +165,7 @@ class _ContactSectionState extends State<ContactSection> {
           );
           try {
             final launched = await launchUrl(emailUri,
-                mode: LaunchMode.externalApplication);
+                mode: kIsWeb ? LaunchMode.platformDefault : LaunchMode.externalApplication);
             if (!launched) {
               await Clipboard.setData(
                   const ClipboardData(text: AppStrings.email));

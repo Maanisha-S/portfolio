@@ -30,7 +30,7 @@ class AppStrings {
   static const String location = "Tenkasi, India";
   static const String tagline = "Building scalable mobile applications with Flutter";
   
-  static const String experience = "2.5+ years experience Flutter developer";
+  static const String experience = "2.9+ years experience Flutter developer";
   static const List<String> expertise = [
     "REST API integration",
     "Firebase (Auth, FCM)",
@@ -39,7 +39,7 @@ class AppStrings {
     "Real-time Database",
   ];
   
-  static const String aboutIntro = "Highly skilled Flutter Developer with over 2.5 years of experience in creating high-quality, high-performance mobile applications. I specialize in building enterprise-grade apps with real-time features and seamless API integrations.";
+  static const String aboutIntro = "Highly skilled Flutter Developer with over 2.9 years of experience in creating high-quality, high-performance mobile applications. I specialize in building enterprise-grade apps with real-time features and seamless API integrations.";
   
   static const String myJourney = "My journey in mobile development began with a curiosity for how technology can bridge gaps and solve real-world problems. Over the years, I've had the privilege of working on diverse projects, ranging from enterprise-grade grievance management systems to real-time SOS applications. Each project has refined my technical skills and reinforced my commitment to delivering seamless user experiences.";
 
